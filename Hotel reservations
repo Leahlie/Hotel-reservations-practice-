@@ -1,0 +1,85 @@
+#hotel reservation system
+#leahmaejayme2
+
+class Hotel:
+
+    def __init__(self, name):
+        self.name = name
+        self.rooms = {
+            101: {"type": "Single", "price": 1500, "available": True},
+            102: {"type": "Double", "price": 2500, "available": True},
+            201: {"type": "Suite", "price": 5000, "available": True},
+        }
+        self.reservations = []
+        #leahmaejayme
+
+    def show_rooms(self):
+        print(f"\nAvailable Rooms in {self.name}:")
+        for num, info in self.rooms.items():
+            status = "Available" if info["available"] else "Booked"
+            print(f"Room {num} - {info['type']} - ₱{info['price']} per night - {status}")
+
+    def reserve_room(self, room_number, guest_name, nights):
+        if room_number not in self.rooms:
+            print("Room does not exist.")
+            return
+        if not self.rooms[room_number]["available"]:
+            print("Room already booked.")
+            return
+
+        self.rooms[room_number]["available"] = False
+        total_cost = self.rooms[room_number]["price"] * nights
+        reservation = {
+            "guest": guest_name,
+            "room": room_number,
+            "nights": nights,
+            "total": total_cost
+        }
+        self.reservations.append(reservation)
+        print(f"\n✅ Reservation successful for {guest_name} in Room {room_number}. Total: ₱{total_cost}")
+#leahmaejayme
+    def view_reservations(self):
+        print("\nCurrent Reservations:")
+        if not self.reservations:
+            print("No reservations yet.")
+            return
+        for r in self.reservations: #leahmaejayme
+            print(f"- {r['guest']} reserved Room {r['room']} for {r['nights']} nights (₱{r['total']})")
+
+    def checkout(self, room_number):
+        if room_number in self.rooms:
+            self.rooms[room_number]["available"] = True
+            print(f"\nGuest checked out. Room {room_number} is now available again.") #leahmaejayme
+
+
+# --- Program Flow ---
+hotel = Hotel("Grand Iloilo Hotel")
+
+while True:
+    print("\n--- Hotel Reservation System ---")
+    print("1. Show Rooms")
+    print("2. Reserve Room")
+    print("3. View Reservations")
+    print("4. Checkout")
+    print("5. Exit")
+    choice = input("Enter choice: ")
+    #leahmaejayme
+
+    if choice == "1":
+        hotel.show_rooms()
+    elif choice == "2":
+        name = input("Enter guest name: ")
+        room = int(input("Enter room number: "))
+        nights = int(input("Enter number of nights: "))
+        hotel.reserve_room(room, name, nights)
+    elif choice == "3":
+        hotel.view_reservations()
+    elif choice == "4":
+        room = int(input("Enter room number to checkout: "))
+        hotel.checkout(room)
+    elif choice == "5":
+        print("Exiting system. Goodbye!")
+        break
+    else:
+        print("Invalid choice. Try again.")
+#leahmaejayme
